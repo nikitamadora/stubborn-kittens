@@ -6,6 +6,7 @@
 
 const HAND_SIZE = 7;   // Cats each house starts with
 const BOX_SIZE = 7;    // The cat that makes this many bursts the box
+const MOST_STUCK = 9;  // The most cats that can follow you into your next game
 
 const cats = {
      moods: ["happy", "neutral", "angery", "sleeping"],
@@ -104,14 +105,30 @@ const game = {
                usedNames: [],
                nextId: 0
           };
+          // If you lost last time, the cats you got stuck with are still in your house!
+          const stuck = memory.read("stuck", []).slice(0, MOST_STUCK);
+          stuck.forEach((cat) => {
+               if (!cats.colors.includes(cat.color) || !cats.moods.includes(cat.mood)) return;
+               game.state.nextId += 1;
+               const name = String(cat.name).slice(0, 40);
+               game.state.usedNames.push(name);
+               game.state.player.push({ id: game.state.nextId, color: cat.color, mood: cat.mood, name });
+          });
+          const stayed = game.state.player.length;
           for (let i = 0; i < HAND_SIZE; i++) {
                game.state.neighbor.push(game.makeNewCat());
-               game.state.player.push(game.makeNewCat());
+               if (game.state.player.length < HAND_SIZE) game.state.player.push(game.makeNewCat());
           }
           game.busy = false;
           view.setWaiting(false);
           view.renderAll();
-          view.narrate("Your turn! The box is empty, so any cat can go in first.");
+          if (stayed === 1) {
+               view.narrate(`Your turn! ${game.state.player[0].name} is still here from last time. Any cat can go in the empty box first.`);
+          } else if (stayed > 1) {
+               view.narrate(`Your turn! ${game.state.player[0].name} and ${stayed - 1} more are still here from last time. Any cat can go in the empty box first.`);
+          } else {
+               view.narrate("Your turn! The box is empty, so any cat can go in first.");
+          }
           view.neighborFace("calm");
      },
 
@@ -248,6 +265,10 @@ const game = {
      // Trigger the end of game result screen
      endGame(winner) {
           game.state.winner = winner;
+          // Lose, and you're stuck with your cats: they'll be in your house next game.
+          // Win, and your house starts fresh.
+          const stuck = winner === "player" ? [] : game.state.player.map(({ color, mood, name }) => ({ color, mood, name }));
+          memory.write("stuck", stuck);
           if (winner === "player") {
                view.showWin();
           } else {
@@ -338,7 +359,7 @@ const view = {
 
      // Shrink the cats and windows as the houses fill up, so nothing runs off the screen
      fitEverything() {
-          const fit = (container, count, biggest, tallest, spread, heightPerItem) => {
+          const fit = (container, count, biggest, smallest, tallest, spread, heightPerItem) => {
                const width = container.clientWidth;
                let best = 0;
                for (let rows = 1; rows <= 4; rows++) {
@@ -346,16 +367,12 @@ const view = {
                     const size = Math.min(biggest, width / (perRow * spread), tallest / (rows * heightPerItem));
                     if (size > best) best = size;
                }
-               return Math.max(Math.floor(best), 30);
+               return Math.max(Math.floor(best), smallest);
           };
-          const screenHeight = window.innerHeight;
-          // Phones get a smaller share of the screen for each house
-          const small = window.innerWidth <= 520;
           const house = $("#house");
-          const houseWidth = house.clientWidth * 0.94;
-          house.style.setProperty("--cat", fit({ clientWidth: houseWidth }, game.state.player.length, 96, screenHeight * (small ? 0.17 : 0.25), 0.9, 0.9) + "px");
+          house.style.setProperty("--cat", fit({ clientWidth: house.clientWidth * 0.94 }, game.state.player.length, 96, 30, house.clientHeight - 12, 0.9, 0.9) + "px");
           const windows = $("#cpuContainer");
-          windows.style.setProperty("--win", fit(windows, game.state.neighbor.length, 58, screenHeight * (small ? 0.11 : 0.15), 1.24, 1.3) + "px");
+          windows.style.setProperty("--win", fit(windows, game.state.neighbor.length, 58, 18, windows.clientHeight, 1.24, 1.3) + "px");
      },
 
      setWaiting(isWaiting) {
@@ -507,15 +524,19 @@ const view = {
 
 // Saved on this device only. If the browser says no, the game still plays.
 const memory = {
+     // A backup for this visit, in case the browser won't save anything
+     forNow: {},
      read(key, fallback) {
           try {
                const value = localStorage.getItem(`stubbornKittens.${key}`);
-               return value === null ? fallback : JSON.parse(value);
+               if (value !== null) return JSON.parse(value);
           } catch (error) {
-               return fallback;
+               // Fall through to the backup
           }
+          return key in memory.forNow ? memory.forNow[key] : fallback;
      },
      write(key, value) {
+          memory.forNow[key] = value;
           try {
                localStorage.setItem(`stubbornKittens.${key}`, JSON.stringify(value));
           } catch (error) {
@@ -725,6 +746,10 @@ const buildBoard = () => {
      });
      $("#startHowButton").addEventListener("click", howToPlay.open);
      $("#howButton").addEventListener("click", howToPlay.open);
+     document.querySelectorAll(".aboutButton").forEach((button) => {
+          button.addEventListener("click", () => $("#aboutScreen").showModal());
+     });
+     $("#aboutDone").addEventListener("click", () => $("#aboutScreen").close());
      $("#soundButton").addEventListener("click", sound.toggle);
      $("#pass").addEventListener("click", game.clickPass);
      document.querySelectorAll(".playAgain").forEach((button) => {
