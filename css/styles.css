@@ -5,9 +5,9 @@
 :root {
      /* Colors */
      --sky: #d6e6ff;
-     --sunset: #ece2ff;
-     --ground: #ffe3ef;
-     --ground-deep: #ffd2e5;
+     --sunset: #ffe6d3;
+     --ground: #ffeeb0;
+     --ground-deep: #ffcf7d;
      --coral: #faa499;
      --butter: #f7dd85;
      --marigold: #ffc55c;
@@ -480,15 +480,15 @@ footer {
 }
 
 .creditLine {
-     font-family: var(--display);
-     font-size: clamp(26px, 5vw, 34px);
-     line-height: 1;
+     font-size: 19px;
+     font-weight: 500;
+     line-height: 1.2;
 }
 
 .credit a {
      color: inherit;
-     font-size: 14px;
-     font-weight: 800;
+     font-size: 13px;
+     font-weight: 500;
      letter-spacing: 0.3em;
      text-decoration: none;
 }
@@ -503,7 +503,7 @@ footer {
 }
 
 .modal .creditLine {
-     font-size: 24px;
+     font-size: 17px;
 }
 
 /* CATS */
