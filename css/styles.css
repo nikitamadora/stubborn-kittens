@@ -30,6 +30,12 @@
      --cat: 96px;
      --win: 54px;
 
+     /* Each house keeps one steady height, so the page never jumps as cats come and go */
+     --hand-height: min(22vh, 220px);
+     --windows-height: min(13vh, 140px);
+     /* How much of the footer peeks up from the bottom of the screen */
+     --footer-peek: 62px;
+
      color-scheme: light;
 }
 
@@ -52,7 +58,7 @@
 }
 
 html, body {
-     height: 100%;
+     min-height: 100%;
      margin: 0;
 }
 
@@ -62,9 +68,13 @@ body {
      font-size: 16px;
      line-height: 1.45;
      color: var(--plum);
-     background: linear-gradient(180deg, var(--sky) 0%, var(--sunset) 46%, var(--ground) 46.2%, var(--ground-deep) 100%);
+     /* The sky and ground fill the first screen, and the ground carries on under the footer */
+     background-color: var(--ground-deep);
+     background-image: linear-gradient(180deg, var(--sky) 0%, var(--sunset) 46%, var(--ground) 46.2%, var(--ground-deep) 100%);
+     background-repeat: no-repeat;
+     background-size: 100% 100vh;
+     background-size: 100% 100dvh;
      overflow-x: hidden;
-     overflow-y: auto;
      -webkit-tap-highlight-color: transparent;
 }
 
@@ -138,12 +148,13 @@ strong {
 /* THE WHOLE SCENE */
 
 #gameContainer {
-     min-height: 100%;
+     min-height: calc(100vh - var(--footer-peek));
+     min-height: calc(100dvh - var(--footer-peek));
      max-width: 1100px;
      margin: 0 auto;
      padding: 10px 16px 14px;
      display: grid;
-     grid-template-rows: auto auto minmax(130px, 1fr) auto auto;
+     grid-template-rows: auto auto minmax(130px, 1fr) auto;
      gap: 8px;
 }
 
@@ -235,7 +246,8 @@ h1 {
      flex-wrap: wrap;
      justify-content: center;
      gap: 6px;
-     min-height: calc(var(--win) * 1.15);
+     height: var(--windows-height);
+     align-content: center;
 }
 
 .window, .peeker {
@@ -452,11 +464,12 @@ h1 {
 
 #house {
      width: 100%;
-     min-height: calc(var(--cat) * 0.9);
-     padding: calc(var(--cat) * 0.08);
+     height: var(--hand-height);
+     padding: 6px;
      display: flex;
      flex-wrap: wrap;
      justify-content: center;
+     align-content: center;
      border-radius: var(--round);
      background-color: rgba(205, 189, 242, 0.5);
 }
@@ -468,7 +481,32 @@ h1 {
 /* MADE WITH LOVE: a footer that matches the header */
 
 footer {
-     padding: 18px 0 12px;
+     max-width: 1100px;
+     margin: 0 auto;
+     padding: 12px 24px 56px;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     gap: 36px;
+}
+
+.about {
+     max-width: 34em;
+     display: flex;
+     flex-direction: column;
+     gap: 10px;
+     text-align: center;
+}
+
+.about h2 {
+     font-size: 28px;
+     line-height: 1;
+}
+
+.about p {
+     font-size: 16px;
+     font-weight: 500;
+     line-height: 1.6;
 }
 
 .credit {
@@ -1005,8 +1043,17 @@ footer {
           font-size: 15px;
      }
 
+     :root {
+          --hand-height: 17vh;
+          --windows-height: 11vh;
+     }
+
      #box {
-          --box: clamp(64px, 12vh, 96px);
+          --box: clamp(60px, 10vh, 90px);
+     }
+
+     #narration {
+          min-height: 2.5em;
      }
 
      .speech {

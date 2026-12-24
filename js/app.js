@@ -338,7 +338,7 @@ const view = {
 
      // Shrink the cats and windows as the houses fill up, so nothing runs off the screen
      fitEverything() {
-          const fit = (container, count, biggest, tallest, spread, heightPerItem) => {
+          const fit = (container, count, biggest, smallest, tallest, spread, heightPerItem) => {
                const width = container.clientWidth;
                let best = 0;
                for (let rows = 1; rows <= 4; rows++) {
@@ -346,16 +346,12 @@ const view = {
                     const size = Math.min(biggest, width / (perRow * spread), tallest / (rows * heightPerItem));
                     if (size > best) best = size;
                }
-               return Math.max(Math.floor(best), 30);
+               return Math.max(Math.floor(best), smallest);
           };
-          const screenHeight = window.innerHeight;
-          // Phones get a smaller share of the screen for each house
-          const small = window.innerWidth <= 520;
           const house = $("#house");
-          const houseWidth = house.clientWidth * 0.94;
-          house.style.setProperty("--cat", fit({ clientWidth: houseWidth }, game.state.player.length, 96, screenHeight * (small ? 0.17 : 0.25), 0.9, 0.9) + "px");
+          house.style.setProperty("--cat", fit({ clientWidth: house.clientWidth * 0.94 }, game.state.player.length, 96, 30, house.clientHeight - 12, 0.9, 0.9) + "px");
           const windows = $("#cpuContainer");
-          windows.style.setProperty("--win", fit(windows, game.state.neighbor.length, 58, screenHeight * (small ? 0.11 : 0.15), 1.24, 1.3) + "px");
+          windows.style.setProperty("--win", fit(windows, game.state.neighbor.length, 58, 18, windows.clientHeight, 1.24, 1.3) + "px");
      },
 
      setWaiting(isWaiting) {
