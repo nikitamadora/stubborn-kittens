@@ -353,7 +353,7 @@ const view = {
           const small = window.innerWidth <= 520;
           const house = $("#house");
           const houseWidth = house.clientWidth * 0.94;
-          house.style.setProperty("--cat", fit({ clientWidth: houseWidth }, game.state.player.length, 104, screenHeight * (small ? 0.2 : 0.27), 0.9, 0.9) + "px");
+          house.style.setProperty("--cat", fit({ clientWidth: houseWidth }, game.state.player.length, 104, screenHeight * (small ? 0.18 : 0.26), 0.9, 0.9) + "px");
           const windows = $("#cpuContainer");
           windows.style.setProperty("--win", fit(windows, game.state.neighbor.length, 58, screenHeight * (small ? 0.11 : 0.15), 1.24, 1.3) + "px");
      },

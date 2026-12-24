@@ -15,7 +15,7 @@
      --lavender: #cdbdf2;
      --plum: #5a4670;
      --plum-soft: #8b78a3;
-     --sprout: #9acd32;
+     --periwinkle: #a9c4ff;
      --pink: #ff6fa5;
 
      /* Type */
@@ -95,7 +95,7 @@ strong {
      font-size: 24px;
      line-height: 1;
      color: var(--plum);
-     background-color: var(--sprout);
+     background-color: var(--periwinkle);
      box-shadow: 0 4px 0 rgba(90, 70, 112, 0.22);
      cursor: pointer;
      transition: transform 150ms ease, box-shadow 150ms ease;
@@ -143,7 +143,7 @@ strong {
      margin: 0 auto;
      padding: 10px 16px 14px;
      display: grid;
-     grid-template-rows: auto auto minmax(150px, 1fr) auto;
+     grid-template-rows: auto auto minmax(150px, 1fr) auto auto;
      gap: 8px;
 }
 
@@ -463,6 +463,26 @@ h1 {
 
 #house.waiting .cat {
      cursor: wait;
+}
+
+/* MADE WITH LOVE */
+
+.credit {
+     text-align: center;
+     font-size: 14px;
+     font-weight: 700;
+     line-height: 1.35;
+}
+
+.modal .credit {
+     font-size: 14px;
+}
+
+.credit a {
+     color: inherit;
+     font-weight: 800;
+     letter-spacing: 0.08em;
+     text-underline-offset: 3px;
 }
 
 /* CATS */
