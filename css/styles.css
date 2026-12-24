@@ -160,6 +160,16 @@ h1 {
      line-height: 1;
 }
 
+/* The title is a button that brings the welcome screen back */
+.titleButton {
+     border: 0;
+     padding: 0;
+     background: none;
+     font: inherit;
+     color: inherit;
+     cursor: pointer;
+}
+
 .topbarButtons {
      display: flex;
      gap: 10px;

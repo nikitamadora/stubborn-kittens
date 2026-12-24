@@ -721,6 +721,10 @@ const buildBoard = () => {
           sound.wake();
           $("#startScreen").close();
      });
+     // Clicking the title brings the welcome screen back
+     $("#titleButton").addEventListener("click", () => {
+          if (!document.querySelector("dialog[open]")) $("#startScreen").showModal();
+     });
      $("#startHowButton").addEventListener("click", howToPlay.open);
      $("#howButton").addEventListener("click", howToPlay.open);
      $("#soundButton").addEventListener("click", sound.toggle);
