@@ -607,11 +607,10 @@ const sound = {
           sound.note({ from: pitch, via: pitch * 1.55, to: pitch * 0.85, length: 0.42, delay, type: "sawtooth", volume: 0.16, filter: 1400 });
      },
 
-     // A happy rumble when a cat settles into the box
+     // A bright little "mrrp!" chirp when a cat settles into the box
      purr() {
-          for (let i = 0; i < 9; i++) {
-               sound.note({ from: 105, to: 95, length: 0.05, delay: i * 0.055, type: "triangle", volume: 0.22 });
-          }
+          sound.note({ from: 440, to: 880, length: 0.16, volume: 0.16 });
+          sound.note({ from: 1175, length: 0.14, delay: 0.13, type: "triangle", volume: 0.1 });
      },
 
      refuse(mood) {
