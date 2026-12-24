@@ -1,8 +1,24 @@
 # stubborn kittens
 ## A Delightful Single Player v A.I. JavaScript Game
-### Version 1.0
+### Version 2.0
 #### Alternative title for v1.0: foster frenzy
 <hr>
+
+### WHAT'S NEW IN VERSION 2.0 (December 2026)
+     - **A cozy, colorful home for the cats**, with the neighbor's house up top, the shelter's 
+          box in the yard, and your house at the bottom. It fits on a phone now, too!
+     - **How to play flash cards**, one step per card.
+     - **Fair turns.** No more sneaking in extra cats by clicking quickly.
+     - **Every mood is stubborn in its own way.** Sleeping cats yawn and roll over, angery cats 
+          hiss and puff up, happy cats wiggle away giggling, and neutral cats look the other way.
+     - **Ghost cats are wild!** They float into the box on top of any cat.
+     - **The box bursts!** It holds 7 cats. Whoever squeezes in the 7th sends a few cats tumbling 
+          into the other house, and a fresh box arrives.
+     - **Every cat has a silly name**, and the cats you rehome march in an adoption parade when you win.
+     - **A nosy neighbor** who hides their cats behind the windows, then gloats or panics as the race goes.
+     - **Purrs and meows**, made in the browser, with a mute button.
+     - "moar kittens", kitten counters, and "if they fits..." on the box, straight from the 2020 wireframe.
+     - A win screen, a lose screen, and a replay button.
 
 ### LIVE WEBSITE
 [stubborn kittens](https://nikitamadora.github.io/stubborn-kittens/ "stubborn kittens Homepage")
@@ -131,12 +147,11 @@
 
 
 ### UNSOLVED/KNOWN ISSUES
-     - The **end game alert is rudimentary.**
-     - **Users can currently play an unlimited amount of cats** in the span of one turn 
-          if they click quickly enough.
-     - The computer's hand shows! This is clearly a feature, not a bug. >.> 
-          On that note, see features for more details on why I didn't block out 
-          the computer's cats!
+     All three known issues from version 1.0 were solved in version 2.0:
+     - ~~The **end game alert is rudimentary.**~~
+     - ~~**Users can currently play an unlimited amount of cats** in the span of one turn 
+          if they click quickly enough.~~
+     - ~~The computer's hand shows!~~ The neighbor's cats now hide behind their windows.
 
 ### FUTURE RELEASE FEATURES
      - **Rework of core game functionality.** Rather than have a computer's hand at all, 
