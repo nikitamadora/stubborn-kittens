@@ -480,9 +480,10 @@ footer {
 }
 
 .creditLine {
-     font-size: 19px;
-     font-weight: 500;
-     line-height: 1.2;
+     font-family: var(--display);
+     font-size: clamp(26px, 5vw, 32px);
+     font-weight: 400;
+     line-height: 1;
 }
 
 .credit a {
@@ -503,7 +504,7 @@ footer {
 }
 
 .modal .creditLine {
-     font-size: 17px;
+     font-size: 24px;
 }
 
 /* CATS */
@@ -582,6 +583,7 @@ footer {
      box-shadow: 0 3px 0 rgba(90, 70, 112, 0.18);
      font-family: var(--display);
      font-size: 20px;
+     font-weight: 400;
      white-space: nowrap;
      pointer-events: none;
      transform: translateX(-50%);
