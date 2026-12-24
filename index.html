@@ -6,33 +6,142 @@
      <link rel="stylesheet" href="css/styles.css">
      <script defer src="js/app.js"></script>
      <title>Stubborn Kittens</title>
+     <meta name="claude:search" content="Stubborn Kittens is a silly single-player card game with hand-painted cats, in the spirit of UNO. You empty your house of cats into the shelter's box by matching the top cat's color or mood, racing a nosy neighbor who is doing the same. It has ghost wild cards, a box that bursts when it is stuffed, how-to-play flash cards, and a cozy pastel look.">
+     <meta name="description" content="A joyful game of whimsy. Empty your house of stubborn kittens into the shelter's box before your nosy neighbor does!">
 </head>
 <body>
-     <div class="modal startScreen">
-          <h2>welcome to stubborn kittens!</h2>
-          <!-- <h2>also temporarily known as foster frenzy!</h2> -->
-          <!-- <p>Congratulations! You've been approved as a foster home for all of the local cats you could want! You have grand dreams of being a crazy cat person, but you are also afraid of commitment. This seems like a reasonable middle ground tbh.</p> -->
-          <p>In this delightfully silly game, your goal is to clear the bottom row (your house) of all the kittens who keep stubbornly coming in. There is a box put out by the *amazing* local shelter. They have a list of *hundreds* of pre-approved hopefuls who are waiting to take absolutely all of these cats, so fill up the box and empty your house! But be careful.. if the neighbor empties their house (the top row) of cats before you do, they'll take it to the shelter first, and you'll be stuck with the cats forever! Tragic?</p>
-          <button id="startButton">Start!</button>
-     </div>
      <div id="gameContainer">
-          <header>
-               <h1>stubborn kittens</h1>
+          <header class="topbar">
+               <h1><button id="titleButton" class="titleButton" type="button" title="Show the welcome screen">stubborn kittens</button></h1>
+               <div class="topbarButtons">
+                    <button id="howButton" class="button howButton" type="button">how to play</button>
+                    <button id="soundButton" class="button quietButton" type="button" aria-pressed="true">sound on</button>
+               </div>
           </header>
-          <div id="cpuContainer"></div>
-          <div id="boxContainer">
-               <div id="box" class="fill"></div>
-          </div>
-          <div id="playerContainer">
+
+          <!-- The neighbor's house. Their cats hide behind the windows! -->
+          <section id="neighborHouse" aria-label="The neighbor's house">
+               <div class="roof"></div>
+               <div class="wall">
+                    <p class="sign"><span class="signName">the neighbor's house</span> <span id="neighborTally" class="tally"></span></p>
+                    <div class="windowRow">
+                         <div id="peeker" class="peeker" data-face="calm" aria-hidden="true">
+                              <div class="curtain"></div>
+                              <div class="eyes"><span class="eye"><i></i></span><span class="eye"><i></i></span></div>
+                         </div>
+                         <div id="cpuContainer"></div>
+                    </div>
+                    <p id="neighborSays" class="speech" hidden></p>
+               </div>
+          </section>
+
+          <!-- The yard, where the shelter's box waits -->
+          <section id="boxContainer" aria-label="The yard">
+               <p id="narration" aria-live="polite"></p>
+               <div id="box">
+                    <div id="boxCat"></div>
+                    <div class="boxArt"><span class="boxLabel">if they fits...</span></div>
+               </div>
+               <p id="boxCount"></p>
+          </section>
+
+          <!-- Your house -->
+          <section id="playerContainer" aria-label="Your house">
+               <p class="sign"><span class="signName">your house</span> <span id="playerTally" class="tally"></span></p>
                <div id="house"></div>
-               <button id="pass">Pass!
-               </button>
+               <button id="pass" class="button" type="button">moar kittens</button>
+          </section>
+
+          <footer>
+               <p class="credit"><span class="creditLine">made with 💖 by kita</span><a href="https://nikitamadora.com" target="_blank" rel="noopener">nikita madora</a></p>
+          </footer>
+     </div>
+
+     <!-- Welcome -->
+     <dialog class="modal startScreen" id="startScreen" aria-labelledby="startTitle">
+          <h2 id="startTitle">welcome to stubborn kittens!</h2>
+          <p>Your house keeps filling up with <strong>stubborn kittens</strong>! The *amazing* local shelter put out a box, and they have a list of *hundreds* of pre-approved hopefuls waiting to adopt absolutely all of these cats.</p>
+          <p><strong>Fill up the box and empty your house</strong> before the neighbor empties theirs, or you'll be stuck with the cats forever! Tragic?</p>
+          <div class="modalButtons">
+               <button id="startButton" class="button" type="button">Start!</button>
+               <button id="startHowButton" class="button howButton" type="button">how to play</button>
           </div>
-     </div>
-     <div class="modal hide" id="winScreen">
-          <h2>You filled the box! Wow!</h2> </br>
-               <p>Time to bring all these squishy loves to their new homes!</p> </br>
-               <button class="playAgain">Hooked? Play Again!</button>
-     </div>
+          <p class="credit"><span class="creditLine">made with 💖 by kita</span><a href="https://nikitamadora.com" target="_blank" rel="noopener">nikita madora</a></p>
+     </dialog>
+
+     <!-- How to play: one step per flash card -->
+     <dialog class="modal howScreen" id="howScreen" aria-labelledby="howTitle">
+          <h2 id="howTitle">how to play</h2>
+          <div class="cards" id="cards" tabindex="0">
+               <article class="flashcard">
+                    <div class="cardArt">
+                         <span class="cat mini pink happy"></span>
+                         <span class="arrow">&rarr;</span>
+                         <span class="boxArt miniBox"></span>
+                    </div>
+                    <h3>Empty your house!</h3>
+                    <p>Tap a cat to pop it in the box. The <strong>first empty house wins</strong>!</p>
+               </article>
+               <article class="flashcard">
+                    <div class="cardArt matchArt">
+                         <span class="cat mini pink happy"></span>
+                         <span class="pairs">
+                              <span class="pair"><span class="cat mini pink sleeping"></span><b class="yes">same color!</b></span>
+                              <span class="pair"><span class="cat mini blue happy"></span><b class="yes">same mood!</b></span>
+                              <span class="pair"><span class="cat mini green angery"></span><b class="no">nope!</b></span>
+                         </span>
+                    </div>
+                    <h3>Cats are stubborn!</h3>
+                    <p>A cat only goes in if it matches the top cat's <strong>color</strong> or its <strong>mood</strong>.</p>
+               </article>
+               <article class="flashcard">
+                    <div class="cardArt">
+                         <span class="button fakeButton">moar kittens</span>
+                         <span class="cat mini golden neutral"></span>
+                    </div>
+                    <h3>Nobody fits?</h3>
+                    <p>Tap <strong>moar kittens</strong> to take in one more cat. That's your whole turn, though!</p>
+               </article>
+               <article class="flashcard">
+                    <div class="cardArt">
+                         <span class="cat mini ghost happy"></span>
+                    </div>
+                    <h3>Ghost cats float in anywhere!</h3>
+                    <p>A see-through <strong>ghost cat</strong> fits on top of any cat, and any cat can follow a ghost.</p>
+               </article>
+               <article class="flashcard">
+                    <div class="cardArt burstArt">
+                         <span class="cat mini orange angery tumbleLeft"></span>
+                         <span class="boxArt miniBox"></span>
+                         <span class="cat mini purple sleeping tumbleRight"></span>
+                    </div>
+                    <h3>Stuff the box!</h3>
+                    <p>The box holds 7 cats. Squeeze in the 7th and <strong>it bursts</strong>, sending a few cats tumbling into the other house!</p>
+               </article>
+          </div>
+          <div class="cardNav">
+               <button id="cardPrev" class="button quietButton" type="button" aria-label="Previous card">&larr;</button>
+               <span id="cardDots" class="dots" aria-hidden="true"></span>
+               <button id="cardNext" class="button quietButton" type="button" aria-label="Next card">&rarr;</button>
+          </div>
+          <button id="howDone" class="button" type="button">Let's play!</button>
+     </dialog>
+
+     <!-- You win! -->
+     <dialog class="modal" id="winScreen" aria-labelledby="winTitle">
+          <h2 id="winTitle">You filled the box! Wow!</h2>
+          <p>Time to bring all these squishy loves to their new homes!</p>
+          <div class="parade" id="parade" aria-label="The kittens you rehomed"></div>
+          <p id="winTally"></p>
+          <button class="button playAgain" type="button">Hooked? Play Again!</button>
+     </dialog>
+
+     <!-- The neighbor wins -->
+     <dialog class="modal" id="loseScreen" aria-labelledby="loseTitle">
+          <h2 id="loseTitle">The neighbor got to the shelter first!</h2>
+          <p id="loseTally"></p>
+          <div class="stuck" id="stuck" aria-label="The kittens still in your house"></div>
+          <button class="button playAgain" type="button">Try again!</button>
+     </dialog>
 </body>
 </html>

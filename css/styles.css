@@ -1,339 +1,876 @@
-/* http://meyerweb.com/eric/tools/css/reset/ 
-   v2.0 | 20110126
-   License: none (public domain)
-*/
+/* stubborn kittens
+   Layout idea: one cozy screen, top to bottom. The neighbor's house,
+   the yard with the shelter's box, then your house. */
 
-html, body, div, span, applet, object, iframe,
-h1, h2, h3, h4, h5, h6, p, blockquote, pre,
-a, abbr, acronym, address, big, cite, code,
-del, dfn, em, img, ins, kbd, q, s, samp,
-small, strike, strong, sub, sup, tt, var,
-b, u, i, center,
-dl, dt, dd, ol, ul, li,
-fieldset, form, label, legend,
-table, caption, tbody, tfoot, thead, tr, th, td,
-article, aside, canvas, details, embed, 
-figure, figcaption, footer, header, hgroup, 
-menu, nav, output, ruby, section, summary,
-time, mark, audio, video {
-	margin: 0;
-	padding: 0;
-	border: 0;
-	font-size: 100%;
-	font: inherit;
-	vertical-align: baseline;
+:root {
+     /* Colors */
+     --sky: #d6e6ff;
+     --sunset: #ffe6d3;
+     --ground: #ffeeb0;
+     --ground-deep: #ffcf7d;
+     --coral: #faa499;
+     --butter: #f7dd85;
+     --marigold: #ffc55c;
+     --cream: #fff8e8;
+     --lavender: #cdbdf2;
+     --plum: #5a4670;
+     --plum-soft: #8b78a3;
+     --sprout: #9acd32;
+     --pink: #ff6fa5;
+
+     /* Type */
+     --display: "Caveat Brush", "Comic Sans MS", "Chalkboard SE", cursive;
+     --body: "Nunito", "Avenir Next", "Trebuchet MS", sans-serif;
+
+     /* Shape. Buttons keep the one tucked corner from the 2020 game. */
+     --round: 32px;
+     --button-round: 26px 26px 26px 9px;
+
+     /* Sizes that the game adjusts as the houses fill up */
+     --cat: 96px;
+     --win: 54px;
+
+     color-scheme: light;
 }
-/* HTML5 display-role reset for older browsers */
-article, aside, details, figcaption, figure, 
-footer, header, hgroup, menu, nav, section {
-	display: block;
+
+@font-face {
+     font-family: "Caveat Brush";
+     src: url("../fonts/caveat-brush.woff2") format("woff2");
+     font-weight: 400;
+     font-display: swap;
 }
+
+@font-face {
+     font-family: "Nunito";
+     src: url("../fonts/nunito.woff2") format("woff2");
+     font-weight: 500 800;
+     font-display: swap;
+}
+
+*, *::before, *::after {
+     box-sizing: border-box;
+}
+
+html, body {
+     height: 100%;
+     margin: 0;
+}
+
 body {
-	line-height: 1;
-}
-ol, ul {
-	list-style: none;
-}
-blockquote, q {
-	quotes: none;
-}
-blockquote:before, blockquote:after,
-q:before, q:after {
-	content: '';
-	content: none;
-}
-table {
-	border-collapse: collapse;
-	border-spacing: 0;
+     font-family: var(--body);
+     font-weight: 600;
+     font-size: 16px;
+     line-height: 1.45;
+     color: var(--plum);
+     background: linear-gradient(180deg, var(--sky) 0%, var(--sunset) 46%, var(--ground) 46.2%, var(--ground-deep) 100%);
+     overflow-x: hidden;
+     overflow-y: auto;
+     -webkit-tap-highlight-color: transparent;
 }
 
-/* ^ CSS RESET ^ */
-
-
-/* GLOBAL */
-
-body {
-     /* padding: 5%; */
-     /* display: flex; */
-     color: #616161;
+h1, h2, h3, p {
+     margin: 0;
 }
 
-header {
-     padding: 10px 0 100px 0;
-}
-/* can i chain these like with classes? */
-h1 {
-     font-family: "helvetica neue", sans-serif;
-     font-weight: 100;
-     font-size: 32px;
-     color: #333;
-     padding: 0 0 0 35px;
+h1, h2, h3, .signName, .button, .boxLabel {
+     font-family: var(--display);
+     font-weight: 400;
 }
 
-h2 {
-     font-family: "helvetica neue", sans-serif;
-     font-weight: 100;
-     font-size: 32px;
-     color: #818181;
-     padding: 35px 35px 0 35px;
+h2, h3 {
+     text-wrap: balance;
 }
 
-p {
-     text-align: center;
-     padding: 0 30px;
-     font-family: "helvetica neue", sans-serif;
-     font-size: 18px;
-     font-weight: 200;
-     line-height: 2.5em;
+strong {
+     font-weight: 800;
 }
 
-#startButton {
-     height: 50px;
-     width: 200px;
+/* BUTTONS */
+
+.button {
      border: 0;
-     border-radius: 15px 15px 15px 5px;
-     font-size: 26px;
-     padding: 0 0 5px 0;
-     margin: 0 0 5% 0;
-     font-weight: 200;
-     text-transform: lowercase;
+     border-radius: var(--button-round);
+     padding: 8px 22px 10px;
+     min-height: 48px;
+     font-size: 24px;
+     line-height: 1;
+     color: var(--plum);
+     background-color: var(--sprout);
+     box-shadow: 0 4px 0 rgba(90, 70, 112, 0.22);
+     cursor: pointer;
+     transition: transform 150ms ease, box-shadow 150ms ease;
 }
+
+.button:hover {
+     transform: translateY(-2px);
+     box-shadow: 0 6px 0 rgba(90, 70, 112, 0.22);
+}
+
+.button:active {
+     transform: translateY(2px);
+     box-shadow: 0 2px 0 rgba(90, 70, 112, 0.22);
+}
+
+.button:disabled {
+     opacity: 0.55;
+     cursor: default;
+     transform: none;
+}
+
+.howButton {
+     background-color: var(--pink);
+     color: var(--cream);
+     font-size: 26px;
+}
+
+.quietButton {
+     background-color: var(--cream);
+     font-size: 20px;
+     min-height: 44px;
+     padding: 6px 16px 8px;
+}
+
+:focus-visible {
+     outline: 4px solid var(--plum);
+     outline-offset: 3px;
+}
+
+/* THE WHOLE SCENE */
 
 #gameContainer {
-     display: flex;
-     flex-direction: column;
-     padding: 5vh 0 0 0;
-     width: 100vw;
-     height: 90vh;
+     min-height: 100%;
+     max-width: 1100px;
      margin: 0 auto;
+     padding: 10px 16px 14px;
+     display: grid;
+     grid-template-rows: auto auto minmax(130px, 1fr) auto auto;
+     gap: 8px;
+}
+
+.topbar {
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     flex-wrap: wrap;
+     gap: 6px 12px;
+}
+
+h1 {
+     font-size: clamp(30px, 6vw, 44px);
+     line-height: 1;
+}
+
+/* The title is a button that brings the welcome screen back */
+.titleButton {
+     border: 0;
+     padding: 0;
+     background: none;
+     font: inherit;
+     color: inherit;
+     cursor: pointer;
+}
+
+.topbarButtons {
+     display: flex;
+     gap: 10px;
+     align-items: center;
+}
+
+.sign {
+     display: flex;
+     align-items: baseline;
+     justify-content: center;
+     flex-wrap: wrap;
+     gap: 2px 12px;
+     text-align: center;
+}
+
+.signName {
+     font-size: 26px;
+     line-height: 1.1;
+}
+
+.tally {
+     font-size: 14px;
+     font-weight: 700;
+}
+
+/* THE NEIGHBOR'S HOUSE */
+
+#neighborHouse {
+     position: relative;
+     width: min(100%, 760px);
+     margin: 0 auto;
+}
+
+.roof {
+     height: 22px;
+     margin: 0 -8px;
+     border-radius: var(--round) var(--round) 0 0;
+     background-color: var(--plum-soft);
+     background-image: radial-gradient(circle at 12px 0, var(--lavender) 11px, transparent 12px);
+     background-size: 24px 22px;
+}
+
+.wall {
+     position: relative;
+     padding: 6px 14px 12px;
+     border-radius: 0 0 var(--round) var(--round);
+     background-color: var(--coral);
+     color: var(--plum);
+}
+
+.windowRow {
+     display: flex;
+     align-items: flex-end;
+     justify-content: center;
+     gap: 10px;
+     margin-top: 4px;
 }
 
 #cpuContainer {
-     /* background-color: lightcoral; */
-     margin: 0 auto;
-     width: 80vw;
-     height: 33vh;
+     flex: 1;
+     min-width: 0;
      display: flex;
      flex-wrap: wrap;
-     justify-content: space-around;
+     justify-content: center;
+     gap: 6px;
+     min-height: calc(var(--win) * 1.15);
 }
+
+.window, .peeker {
+     position: relative;
+     overflow: hidden;
+     border: 4px solid var(--cream);
+     background: linear-gradient(180deg, var(--butter), var(--marigold));
+}
+
+.window {
+     width: var(--win);
+     height: calc(var(--win) * 1.15);
+     border-radius: calc(var(--win) / 2) calc(var(--win) / 2) 12px 12px;
+}
+
+/* A cat-shaped shadow in the window, so you can count them but not see them */
+.shadowCat {
+     position: absolute;
+     left: 4%;
+     right: 4%;
+     bottom: -10%;
+     aspect-ratio: 1;
+     background-color: var(--plum-soft);
+     opacity: 0.75;
+     -webkit-mask: url("../images/pink-fluff.png") center / 100% 100% no-repeat;
+     mask: url("../images/pink-fluff.png") center / 100% 100% no-repeat;
+}
+
+/* The nosy neighbor */
+.peeker {
+     flex: none;
+     width: 84px;
+     height: 62px;
+     border-radius: 31px 31px 12px 12px;
+}
+
+.curtain {
+     position: absolute;
+     top: 0;
+     left: 0;
+     width: 46%;
+     height: 100%;
+     border-radius: 0 0 60% 0;
+     background-color: var(--lavender);
+}
+
+.eyes {
+     position: absolute;
+     left: 50%;
+     bottom: 4px;
+     display: flex;
+     gap: 5px;
+     transform: translateX(-50%);
+     transition: bottom 300ms ease;
+}
+
+.eye {
+     position: relative;
+     width: 20px;
+     height: 20px;
+     border-radius: 50%;
+     background-color: var(--cream);
+     overflow: hidden;
+     transition: height 200ms ease, transform 200ms ease;
+}
+
+.eye i {
+     position: absolute;
+     left: 6px;
+     top: 9px;
+     width: 9px;
+     height: 9px;
+     border-radius: 50%;
+     background-color: var(--plum);
+     transition: all 200ms ease;
+}
+
+.peeker[data-face="gloat"] .eye {
+     height: 11px;
+     border-radius: 11px 11px 4px 4px;
+}
+
+.peeker[data-face="gloat"] .eye i {
+     top: 1px;
+}
+
+.peeker[data-face="panic"] .eyes {
+     bottom: 12px;
+     animation: shake 500ms 2;
+}
+
+.peeker[data-face="panic"] .eye {
+     transform: scale(1.25);
+}
+
+.peeker[data-face="panic"] .eye i {
+     left: 8px;
+     top: 8px;
+     width: 4px;
+     height: 4px;
+}
+
+.speech {
+     position: absolute;
+     left: 104px;
+     bottom: 30px;
+     z-index: 3;
+     max-width: 62%;
+     padding: 6px 14px 8px;
+     border-radius: 22px 22px 22px 6px;
+     background-color: var(--cream);
+     box-shadow: 0 3px 0 rgba(90, 70, 112, 0.18);
+     font-size: 15px;
+     font-weight: 800;
+     animation: popIn 250ms ease;
+}
+
+/* THE YARD AND THE BOX */
 
 #boxContainer {
      display: flex;
-     /* background-color: yellowgreen; */
-     height: 34vh
+     flex-direction: column;
+     align-items: center;
+     justify-content: center;
+     gap: 4px;
+     min-height: 0;
+     text-align: center;
+}
+
+#narration {
+     min-height: 2.9em;
+     max-width: 34em;
+     display: flex;
+     align-items: center;
+     font-size: 16px;
+     font-weight: 700;
+     text-wrap: balance;
 }
 
 #box {
-     /* background-color: gray; */
-     width: 100px;
-     height: 100px;
-     margin: 0 auto;
-     /* Relative sets a rule for child elements */
+     --box: clamp(72px, 12vh, 110px);
      position: relative;
+     width: calc(var(--box) * 1.3);
+     height: calc(var(--box) * 1.55);
+     flex: none;
 }
 
-#box .cat {
-     /* Position all cats in the box absolutely, relative to the box parent */
+#boxCat {
      position: absolute;
+     left: 50%;
      top: 0;
-     /* transition: all 1s ease; */
-     /* box-shadow: 1px 1px 1px rgba(0,0,0,.3); */
+     width: var(--box);
+     height: var(--box);
+     transform: translateX(-50%);
+     --cat: var(--box);
 }
 
-#box .cat:hover {
-     top: -15px;
-     transition: all 400ms ease;
+#boxCat .cat {
+     margin: 0;
+     cursor: default;
 }
 
-#box:after {
-     background-image: url("../images/box.png");
-     content: '';
-     height: 100px;
-     width: 100px;
+.boxArt {
      display: block;
-     position: absolute;
-     right: 16px;
-     top: 30px;
+     background: url("../images/box.png") center / 100% 100% no-repeat;
 }
 
-#pass {
-     width: 80px;
-     height: 45px;
-     border: none;
-     border-radius: 40% 40% 40% 10%;
-     background-color: yellowgreen;
-     color: beige;
-     font-family: "helvetica neue", sans-serif;
-     font-size: 18px;
-     font-weight: 200;
-     /* margin: 0 500px; */
+#box .boxArt {
+     position: absolute;
+     left: 50%;
+     bottom: 0;
+     width: calc(var(--box) * 1.12);
+     height: calc(var(--box) * 1.12);
+     transform: translateX(-56%);
+     pointer-events: none;
 }
+
+.boxLabel {
+     position: absolute;
+     left: 16%;
+     bottom: 20%;
+     font-size: calc(var(--box) * 0.17);
+     color: #7a3f12;
+     opacity: 0.8;
+     transform: rotate(-4deg);
+     white-space: nowrap;
+}
+
+/* The fuller the box, the more it wobbles */
+#box[data-full="5"] { animation: wobble 1.6s ease-in-out infinite; }
+#box[data-full="6"] { animation: wobble 0.7s ease-in-out infinite; }
+#box.bursting { animation: burstShake 650ms ease-in-out; }
+
+#boxCount {
+     font-size: 14px;
+     font-weight: 700;
+}
+
+/* YOUR HOUSE */
 
 #playerContainer {
-     /* background-color: hotpink; */
+     width: min(100%, 900px);
      margin: 0 auto;
-     width: 80vw;
-     height: 33vh;
+     padding: 8px 14px 14px;
+     border-radius: var(--round);
+     background-color: var(--cream);
+     background-image: repeating-linear-gradient(90deg, transparent 0 22px, rgba(205, 189, 242, 0.28) 22px 44px);
+     box-shadow: 0 5px 0 rgba(90, 70, 112, 0.14);
      display: flex;
-     justify-content: space-around;
-     flex-wrap: wrap;
+     flex-direction: column;
+     align-items: center;
+     gap: 6px;
 }
 
 #house {
-     margin: 0 auto;
-     width: 90vw;
-     /* height: 33vh; */
+     width: 100%;
+     min-height: calc(var(--cat) * 0.9);
+     padding: calc(var(--cat) * 0.08);
      display: flex;
-     justify-content: space-around;
      flex-wrap: wrap;
-}
- 
-
-/* Cats */
-.cat {
-     /* padding: 5px; */
-     display: flex;
-     align-items: center;
      justify-content: center;
-     width: 100px;
-     height: 100px;
-     font-weight: 100;
-     font-size: 18px;
-     /* border-radius: 40%; */
-     margin: -10px;
+     border-radius: var(--round);
+     background-color: rgba(205, 189, 242, 0.5);
+}
+
+#house.waiting .cat {
+     cursor: wait;
+}
+
+/* MADE WITH LOVE: a footer that matches the header */
+
+footer {
+     padding: 18px 0 12px;
+}
+
+.credit {
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     gap: 8px;
+     text-align: center;
+}
+
+.creditLine {
+     font-family: var(--display);
+     font-size: clamp(26px, 5vw, 32px);
+     font-weight: 400;
+     line-height: 1;
+}
+
+.credit a {
+     color: inherit;
+     font-size: 13px;
+     font-weight: 500;
+     letter-spacing: 0.3em;
+     text-decoration: none;
+}
+
+.credit a:hover {
+     text-decoration: underline;
+     text-underline-offset: 4px;
+}
+
+.modal .credit {
+     margin-top: 10px;
+}
+
+.modal .creditLine {
+     font-size: 24px;
+}
+
+/* CATS */
+
+.cat {
+     position: relative;
+     flex: none;
+     display: block;
+     width: var(--cat);
+     height: var(--cat);
+     margin: calc(var(--cat) * -0.06);
+     padding: 0;
+     border: 0;
+     background: transparent center / 100% 100% no-repeat;
+     font: inherit;
+     color: inherit;
+     cursor: pointer;
+}
+
+/* The before pseudoselector lets the face image show over the fluff */
+.cat::before {
+     content: '';
+     position: absolute;
+     inset: 0;
+     background: center / 100% 100% no-repeat;
+}
+
+#house .cat:hover {
+     transform: translateY(-6%);
+     transition: transform 200ms ease;
+}
+
+.cat:focus-visible {
+     outline-offset: -4px;
+     border-radius: 40%;
+}
+
+.mini {
+     --cat: 64px;
+     margin: 0;
+     cursor: default;
+}
+
+/* Name tags, shown when you hover over or tab to a cat */
+.nameTag {
+     position: absolute;
+     left: 50%;
+     bottom: 92%;
+     z-index: 4;
+     padding: 2px 10px 3px;
+     border-radius: 14px;
+     background-color: var(--cream);
+     box-shadow: 0 2px 0 rgba(90, 70, 112, 0.18);
+     font-size: 13px;
+     font-weight: 800;
+     white-space: nowrap;
+     pointer-events: none;
+     opacity: 0;
+     transform: translateX(-50%);
+     transition: opacity 150ms ease;
+}
+
+.cat:hover .nameTag, .cat:focus-visible .nameTag, .nameTag.always {
+     opacity: 1;
+}
+
+/* What a cat says when it refuses the box */
+.catSays {
+     position: absolute;
+     left: 50%;
+     bottom: 96%;
+     z-index: 5;
+     padding: 3px 12px 5px;
+     border-radius: 18px 18px 18px 5px;
+     background-color: var(--cream);
+     box-shadow: 0 3px 0 rgba(90, 70, 112, 0.18);
+     font-family: var(--display);
+     font-size: 20px;
+     font-weight: 400;
+     white-space: nowrap;
+     pointer-events: none;
+     transform: translateX(-50%);
+     animation: popIn 200ms ease;
 }
 
 /* Moods */
 
-/* The before pseudoselector will allow a second image to show over the background image. It is filled out with blank content so that it renders, and given a few properties for the face image */
-.happy:before {
-     background-image: url(../images/happy-face.png);
-     content: '';
-     display: block;
-     width: 100%;
-     height: 100%;
-}
-
-.neutral:before {
-     background-image: url(../images/neutral-face.png);
-     content: '';
-     display: block;
-     width: 100%;
-     height: 100%;
-}
-
-.angery:before {
-     background-image: url(../images/angery-face.png);
-     content: '';
-     display: block;
-     width: 100%;
-     height: 100%;
- }
-
-.sleeping:before {
-     background-image: url(../images/sleeping-face.png);
-     content: '';
-     display: block;
-     width: 100%;
-     height: 100%;
-}
+.happy::before { background-image: url("../images/happy-face.png"); }
+.neutral::before { background-image: url("../images/neutral-face.png"); }
+.angery::before { background-image: url("../images/angery-face.png"); }
+.sleeping::before { background-image: url("../images/sleeping-face.png"); }
 
 /* Colors */
 
-.pink {
-     background-image: url("../images/pink-fluff.png");
-}
+.pink { background-image: url("../images/pink-fluff.png"); }
+.orange { background-image: url("../images/orange-fluff.png"); }
+.golden { background-image: url("../images/golden-fluff.png"); }
+.green { background-image: url("../images/green-fluff.png"); }
+.blue { background-image: url("../images/blue-fluff.png"); }
+.purple { background-image: url("../images/purpur-fluff.png"); }
+.soot { background-image: url("../images/soot-fluff.png"); }
+.biscuits { background-image: url("../images/biscuits-fluff.png"); }
 
-.orange {
-     background-image: url("../images/orange-fluff.png");
-}
-
-.golden {
-     background-image: url("../images/golden-fluff.png");
-}
-
-.green {
-     background-image: url("../images/green-fluff.png");
-}
-
-.blue {
-     background-image: url("../images/blue-fluff.png");
-}
-
-.purple {
-     background-image: url("../images/purpur-fluff.png");
-}
-
-.soot {
-     background-image: url("../images/soot-fluff.png");
-}
-
-.biscuits {
-     background-image: url("../images/biscuits-fluff.png");
-}
-
+/* Ghost cats are see-through and floaty, because they're wild.
+   The fluff moves to its own layer so it can fade while the face stays clear. */
 .ghost {
-     background-image: url("../images/ghost-fluff.png");
+     background-image: none;
+     filter: drop-shadow(0 0 9px #ffffff);
+     animation: float 2.6s ease-in-out infinite;
+}
+
+.ghost::after {
+     content: '';
+     position: absolute;
+     inset: 0;
+     background: url("../images/ghost-fluff.png") center / 100% 100% no-repeat;
+     opacity: 0.42;
+     /* The bottom of the ghost trails off into nothing */
+     -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 96%);
+     mask-image: linear-gradient(180deg, #000 45%, transparent 96%);
+}
+
+.ghost::before {
+     z-index: 1;
+     filter: drop-shadow(0 0 1.5px rgba(90, 70, 112, 0.95));
 }
 
 /* MODALS */
 
 .modal {
+     width: min(92vw, 640px);
+     max-height: 92%;
+     padding: 26px 26px 28px;
+     border: 0;
+     border-radius: var(--round);
      background: linear-gradient(319deg, #faa499 0%, #f7dd85 37%, #ffc55c 100%);
-     position: absolute;
-     width: 90%;
-     height: 80vh;
-     top: 10%;
-     left: 5%;
-     /* transition-timing-function: ease; */
-     z-index: 1;
-     border: none;
-     border-radius: 20px;
-     display: flex;
-     align-items: center;
-     justify-content: center;
-     flex-wrap: wrap;
+     color: var(--plum);
+     text-align: center;
+     overflow-x: hidden;
+     overflow-y: auto;
+     box-shadow: 0 10px 0 rgba(90, 70, 112, 0.2);
 }
 
-.modal.hide {
+.modal[open] {
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     gap: 14px;
+     animation: popIn 300ms ease;
+}
+
+.modal::backdrop {
+     background-color: rgba(205, 189, 242, 0.65);
+}
+
+.modal h2 {
+     font-size: clamp(32px, 7vw, 44px);
+     line-height: 1.05;
+}
+
+.modal p {
+     max-width: 30em;
+     font-size: 17px;
+}
+
+.modalButtons {
+     display: flex;
+     flex-wrap: wrap;
+     justify-content: center;
+     gap: 12px;
+     margin-top: 4px;
+}
+
+#startButton {
+     font-size: 30px;
+     min-width: 150px;
+}
+
+/* HOW TO PLAY FLASH CARDS */
+
+.howScreen {
+     width: min(94vw, 520px);
+}
+
+.cards {
+     width: 100%;
+     display: flex;
+     gap: 16px;
+     overflow-x: auto;
+     scroll-snap-type: x mandatory;
+     scrollbar-width: none;
+     padding: 14px 4px 10px;
+     border-radius: var(--round);
+}
+
+.cards::-webkit-scrollbar {
      display: none;
 }
 
+.flashcard {
+     position: relative;
+     flex: none;
+     width: 100%;
+     min-width: 0;
+     scroll-snap-align: center;
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     gap: 8px;
+     padding: 26px 20px 22px;
+     border-radius: var(--round);
+     background-color: var(--cream);
+     box-shadow: 0 5px 0 rgba(90, 70, 112, 0.16);
+}
 
+/* A strip of tape, like the card is stuck on the shelter's notice board */
+.flashcard::before {
+     content: '';
+     position: absolute;
+     top: -10px;
+     left: 50%;
+     width: 84px;
+     height: 24px;
+     border-radius: 6px;
+     background-color: rgba(205, 189, 242, 0.85);
+     transform: translateX(-50%) rotate(-3deg);
+}
 
+.flashcard:nth-child(even) {
+     transform: rotate(0.8deg);
+}
+
+.flashcard:nth-child(odd) {
+     transform: rotate(-0.8deg);
+}
+
+.flashcard h3 {
+     font-size: 32px;
+     line-height: 1.05;
+     color: var(--pink);
+}
+
+.cardArt {
+     min-height: 104px;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     gap: 12px;
+}
+
+.arrow {
+     font-size: 30px;
+     font-weight: 800;
+}
+
+.miniBox {
+     width: 84px;
+     height: 84px;
+}
+
+.pairs {
+     display: flex;
+     gap: 6px;
+}
+
+.pair {
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     font-size: 13px;
+     line-height: 1.1;
+}
+
+.pair .mini {
+     --cat: 54px;
+}
+
+.yes { color: #3f8a2b; }
+.no { color: #c2476f; }
+
+.fakeButton {
+     display: inline-flex;
+     align-items: center;
+     cursor: default;
+}
+
+.tumbleLeft { transform: translateY(-22px) rotate(-28deg); }
+.tumbleRight { transform: translateY(-22px) rotate(28deg); }
+
+.cardNav {
+     display: flex;
+     align-items: center;
+     gap: 14px;
+}
+
+.dots {
+     display: flex;
+     gap: 8px;
+}
+
+.dots i {
+     width: 11px;
+     height: 11px;
+     border-radius: 50%;
+     background-color: var(--cream);
+     opacity: 0.6;
+     transition: all 200ms ease;
+}
+
+.dots i.here {
+     opacity: 1;
+     background-color: var(--pink);
+     transform: scale(1.25);
+}
+
+/* WIN AND LOSE */
+
+.parade {
+     width: 100%;
+     overflow: hidden;
+     padding: 34px 0 6px;
+     border-radius: var(--round);
+     background-color: rgba(255, 248, 232, 0.6);
+}
+
+.paradeLine {
+     display: flex;
+     gap: 26px;
+     width: max-content;
+     padding-left: 100%;
+     animation: march var(--march-time, 14s) linear infinite;
+}
+
+.parade .cat, .stuck .cat {
+     --cat: 72px;
+     margin: 0;
+     cursor: default;
+}
+
+.parade .cat {
+     animation: bob 600ms ease-in-out infinite alternate;
+}
+
+.parade .cat:nth-child(even) {
+     animation-delay: -300ms;
+}
+
+.stuck {
+     display: flex;
+     flex-wrap: wrap;
+     justify-content: center;
+     gap: 34px 46px;
+     padding-top: 30px;
+}
 
 /* ANIMATIONS! */
 
 /* RUBBERBAND */
 @keyframes rubberband {
-     0% {
-       transform: scale3d(1, 1, 1);
-     }
-   
-     30% {
-       transform: scale3d(1.25, 0.75, 1);
-     }
-   
-     40% {
-       transform: scale3d(0.75, 1.25, 1);
-     }
-   
-     50% {
-       transform: scale3d(1.15, 0.85, 1);
-     }
-   
-     65% {
-       transform: scale3d(0.95, 1.05, 1);
-     }
-   
-     75% {
-       transform: scale3d(1.05, 0.95, 1);
-     }
-   
-     100 {
-       transform: scale3d(1, 1, 1);
-     }
+     0% { transform: scale3d(1, 1, 1); }
+     30% { transform: scale3d(1.25, 0.75, 1); }
+     40% { transform: scale3d(0.75, 1.25, 1); }
+     50% { transform: scale3d(1.15, 0.85, 1); }
+     65% { transform: scale3d(0.95, 1.05, 1); }
+     75% { transform: scale3d(1.05, 0.95, 1); }
+     100% { transform: scale3d(1, 1, 1); }
 }
 
 .rubberband {
@@ -341,21 +878,10 @@ p {
 }
 
 @keyframes shake {
-     10%, 40% {
-          transform: translate3d(1px, 0, 0);
-     }
-
-     20%, 80% {
-          transform: translate3d(-2px, 0, 0);
-     }
-     
-     30%, 50%, 70% {
-          transform: translate3d(4px, 0, 0);
-     }
-     
-     40%, 60% {
-          transform: translate3d(-4px, 0, 0);
-     }
+     10%, 40% { transform: translate3d(1px, 0, 0); }
+     20%, 80% { transform: translate3d(-2px, 0, 0); }
+     30%, 50%, 70% { transform: translate3d(4px, 0, 0); }
+     40%, 60% { transform: translate3d(-4px, 0, 0); }
 }
 
 .shake {
@@ -363,26 +889,186 @@ p {
 }
 
 /* Best Boing */
-
-@keyframes boing { 
-     0% {
-       transform: scale(1) translateY(0); 
-     }
-     10% {
-       transform: scale(1.2, 0.6); 
-     }
-     30% { 
-       transform: scale(0.8, 1.1) translateY(-50px); 
-     }
-     50% { 
-       transform: scale(1) translateY(0); 
-     }
-     100% { 
-       transform: translateY(0); 
-     }
-   }
+@keyframes boing {
+     0% { transform: scale(1) translateY(0); }
+     10% { transform: scale(1.2, 0.6); }
+     30% { transform: scale(0.8, 1.1) translateY(-30%); }
+     50% { transform: scale(1) translateY(0); }
+     100% { transform: translateY(0); }
+}
 
 .boing {
      animation: boing 1.4s;
      animation-timing-function: ease;
+}
+
+/* Every mood says no in its own way */
+
+/* Sleepy cats yawn and roll over */
+@keyframes rollOver {
+     0% { transform: rotate(0) scale(1); }
+     25% { transform: rotate(0) scale(1.12, 0.9); }
+     60% { transform: rotate(-32deg) translateY(6%); }
+     100% { transform: rotate(0) scale(1); }
+}
+
+/* Angery cats hiss and puff up */
+@keyframes puffUp {
+     0%, 100% { transform: scale(1); }
+     15% { transform: scale(1.32); }
+     25%, 45%, 65% { transform: scale(1.32) translateX(-4%); }
+     35%, 55%, 75% { transform: scale(1.32) translateX(4%); }
+}
+
+/* Happy cats wiggle away giggling */
+@keyframes wiggleAway {
+     0%, 100% { transform: translateY(0) rotate(0); }
+     15% { transform: translateY(-18%) rotate(-12deg); }
+     30% { transform: translateY(0) rotate(10deg); }
+     45% { transform: translateY(-14%) rotate(-8deg); }
+     60% { transform: translateY(0) rotate(8deg); }
+     75% { transform: translateY(-8%) rotate(-4deg); }
+}
+
+/* Neutral cats slowly look the other way */
+@keyframes lookAway {
+     0%, 100% { transform: scaleX(1); }
+     30%, 70% { transform: scaleX(-1) translateX(-6%); }
+}
+
+.refuse-sleeping { animation: rollOver 1.1s ease-in-out; }
+.refuse-angery { animation: puffUp 1s ease-in-out; }
+.refuse-happy { animation: wiggleAway 1s ease-in-out; }
+.refuse-neutral { animation: lookAway 1.2s ease-in-out; }
+
+@keyframes float {
+     0%, 100% { translate: 0 0; }
+     50% { translate: 0 -7%; }
+}
+
+@keyframes wobble {
+     0%, 100% { transform: rotate(0); }
+     25% { transform: rotate(-3deg); }
+     75% { transform: rotate(3deg); }
+}
+
+@keyframes burstShake {
+     0%, 100% { transform: scale(1) rotate(0); }
+     15%, 45%, 75% { transform: scale(1.12) rotate(-7deg); }
+     30%, 60%, 90% { transform: scale(1.12) rotate(7deg); }
+}
+
+@keyframes popIn {
+     0% { opacity: 0; scale: 0.8; }
+     100% { opacity: 1; scale: 1; }
+}
+
+@keyframes march {
+     0% { transform: translateX(0); }
+     100% { transform: translateX(-100%); }
+}
+
+@keyframes bob {
+     0% { translate: 0 0; }
+     100% { translate: 0 -9px; }
+}
+
+/* SMALL SCREENS */
+
+@media (max-width: 520px) {
+     #gameContainer {
+          padding: 8px 16px 10px;
+          gap: 6px;
+     }
+
+     .topbar {
+          flex-wrap: nowrap;
+     }
+
+     h1 {
+          font-size: clamp(21px, 6.6vw, 27px);
+          white-space: nowrap;
+     }
+
+     .topbarButtons {
+          gap: 7px;
+     }
+
+     .topbar .button {
+          min-height: 40px;
+          padding: 5px 11px 7px;
+          font-size: 19px;
+          white-space: nowrap;
+     }
+
+     .topbar .quietButton {
+          font-size: 15px;
+     }
+
+     #box {
+          --box: clamp(64px, 12vh, 96px);
+     }
+
+     .speech {
+          left: 84px;
+          bottom: 24px;
+     }
+
+     .button {
+          padding-left: 16px;
+          padding-right: 16px;
+     }
+
+     .signName {
+          font-size: 22px;
+     }
+
+     .peeker {
+          width: 64px;
+          height: 54px;
+     }
+
+     .eye {
+          width: 16px;
+          height: 16px;
+     }
+
+     .eye i {
+          left: 4px;
+          top: 7px;
+          width: 8px;
+          height: 8px;
+     }
+
+     #narration {
+          font-size: 14px;
+     }
+
+     .modal {
+          padding: 22px 16px 22px;
+     }
+
+     .modal p {
+          font-size: 16px;
+     }
+
+     .flashcard h3 {
+          font-size: 28px;
+     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+     *, *::before, *::after {
+          animation-duration: 1ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 1ms !important;
+     }
+
+     .paradeLine {
+          padding-left: 0;
+          flex-wrap: wrap;
+          justify-content: center;
+          width: auto;
+          gap: 30px 14px;
+     }
 }
