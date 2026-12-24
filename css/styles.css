@@ -487,24 +487,16 @@ footer {
      display: flex;
      flex-direction: column;
      align-items: center;
-     gap: 36px;
+     gap: 22px;
 }
 
-.about {
-     max-width: 34em;
-     display: flex;
-     flex-direction: column;
-     gap: 10px;
-     text-align: center;
+/* On big screens the about button sits in the header. On phones it moves
+   down to the footer, so the header never gets crowded. */
+.footerAbout {
+     display: none;
 }
 
-.about h2 {
-     font-size: 28px;
-     line-height: 1;
-}
-
-.about p {
-     font-size: 16px;
+.aboutScreen p {
      font-weight: 500;
      line-height: 1.6;
 }
@@ -1021,6 +1013,14 @@ footer {
 
      .topbar {
           flex-wrap: nowrap;
+     }
+
+     .headerAbout {
+          display: none;
+     }
+
+     .footerAbout {
+          display: inline-block;
      }
 
      h1 {

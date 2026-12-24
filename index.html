@@ -15,6 +15,7 @@
                <h1><button id="titleButton" class="titleButton" type="button" title="Show the welcome screen">stubborn kittens</button></h1>
                <div class="topbarButtons">
                     <button id="howButton" class="button howButton" type="button">how to play</button>
+                    <button class="button quietButton aboutButton headerAbout" type="button">about</button>
                     <button id="soundButton" class="button quietButton" type="button" aria-pressed="true">sound on</button>
                </div>
           </header>
@@ -56,10 +57,7 @@
 
      <footer>
           <p class="credit"><span class="creditLine">made with 💖 by kita</span><a href="https://nikitamadora.com" target="_blank" rel="noopener">nikita madora</a></p>
-          <section class="about" aria-labelledby="aboutTitle">
-               <h2 id="aboutTitle">about this game</h2>
-               <p>I made stubborn kittens in 2020, back when I was a software engineering student! The challenge was to build a whole game in under five days, so I <strong>painted every one of these cats myself</strong> and wrote <strong>all of the original code</strong>, too, with nothing but plain JavaScript. I gave it a cozy makeover in 2026 because these stubborn little loves deserved it!</p>
-          </section>
+          <button class="button quietButton aboutButton footerAbout" type="button">about this game</button>
      </footer>
 
      <!-- Welcome -->
@@ -132,6 +130,13 @@
           <button id="howDone" class="button" type="button">Let's play!</button>
      </dialog>
 
+     <!-- About this game -->
+     <dialog class="modal aboutScreen" id="aboutScreen" aria-labelledby="aboutTitle">
+          <h2 id="aboutTitle">about this game</h2>
+          <p>I made stubborn kittens in 2020, back when I was a software engineering student! The challenge was to build a whole game in under five days, so I <strong>painted every one of these cats myself</strong> and wrote <strong>all of the original code</strong>, too, with nothing but plain JavaScript. I gave it a cozy makeover in 2026 because these stubborn little loves deserved it!</p>
+          <button id="aboutDone" class="button" type="button">Back to the kittens!</button>
+     </dialog>
+
      <!-- You win! -->
      <dialog class="modal" id="winScreen" aria-labelledby="winTitle">
           <h2 id="winTitle">You filled the box! Wow!</h2>
@@ -146,6 +151,7 @@
           <h2 id="loseTitle">The neighbor got to the shelter first!</h2>
           <p id="loseTally"></p>
           <div class="stuck" id="stuck" aria-label="The kittens still in your house"></div>
+          <p>They're moving in! You'll find them in your house next game.</p>
           <button class="button playAgain" type="button">Try again!</button>
      </dialog>
 </body>
