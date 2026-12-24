@@ -564,13 +564,29 @@ h1 {
 .purple { background-image: url("../images/purpur-fluff.png"); }
 .soot { background-image: url("../images/soot-fluff.png"); }
 .biscuits { background-image: url("../images/biscuits-fluff.png"); }
-.ghost { background-image: url("../images/ghost-fluff.png"); }
 
-/* Ghost cats are see-through and floaty, because they're wild */
+/* Ghost cats are see-through and floaty, because they're wild.
+   The fluff moves to its own layer so it can fade while the face stays clear. */
 .ghost {
-     opacity: 0.8;
-     filter: drop-shadow(0 0 7px #ffffff);
+     background-image: none;
+     filter: drop-shadow(0 0 9px #ffffff);
      animation: float 2.6s ease-in-out infinite;
+}
+
+.ghost::after {
+     content: '';
+     position: absolute;
+     inset: 0;
+     background: url("../images/ghost-fluff.png") center / 100% 100% no-repeat;
+     opacity: 0.42;
+     /* The bottom of the ghost trails off into nothing */
+     -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 96%);
+     mask-image: linear-gradient(180deg, #000 45%, transparent 96%);
+}
+
+.ghost::before {
+     z-index: 1;
+     filter: drop-shadow(0 0 1.5px rgba(90, 70, 112, 0.95));
 }
 
 /* MODALS */
