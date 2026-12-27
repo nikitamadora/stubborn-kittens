@@ -370,7 +370,7 @@ const view = {
                return Math.max(Math.floor(best), smallest);
           };
           const house = $("#house");
-          house.style.setProperty("--cat", fit({ clientWidth: house.clientWidth - 12 }, game.state.player.length, 96, 26, house.clientHeight - 12, 1.34, 1.2) + "px");
+          house.style.setProperty("--cat", fit({ clientWidth: house.clientWidth - 12 }, game.state.player.length, 96, 26, house.clientHeight - 12, 1.1, 1.1) + "px");
           const windows = $("#cpuContainer");
           windows.style.setProperty("--win", fit(windows, game.state.neighbor.length, 58, 18, windows.clientHeight, 1.24, 1.3) + "px");
      },
