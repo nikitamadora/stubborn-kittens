@@ -474,6 +474,11 @@ h1 {
      background-color: rgba(205, 189, 242, 0.5);
 }
 
+/* Room between your cats, so their ears and whiskers don't touch */
+#house .cat {
+     margin: calc(var(--cat) * 0.1) calc(var(--cat) * 0.17);
+}
+
 #house.waiting .cat {
      cursor: wait;
 }
@@ -1044,7 +1049,7 @@ footer {
      }
 
      :root {
-          --hand-height: 17vh;
+          --hand-height: 21vh;
           --windows-height: 11vh;
      }
 
